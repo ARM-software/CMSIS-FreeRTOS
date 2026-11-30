@@ -15,9 +15,10 @@
   <repository type="git">https://github.com/ARM-software/CMSIS-FreeRTOS.git</repository>
 
   <releases>
-    <release version="11.3.3-dev">
-      Active Development ...
-      - Update the FreeRTOS kernel to V11.3.3.
+    <release version="11.3.3">
+      FreeRTOS 11.3.3
+      Updates and bugfixes:
+      - Add Microchip XC32 compiler support
     </release>
   </releases>
 
