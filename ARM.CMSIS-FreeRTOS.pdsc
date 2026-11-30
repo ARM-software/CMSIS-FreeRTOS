@@ -756,25 +756,6 @@
       <require condition="FreeRTOS Message or Stream Buffer API"/>
     </condition>
 
-    <condition id="FreeRTOS Core TZ">
-      <description>Requirements for FreeRTOS Core with TrustZone support</description>
-      <require condition="FreeRTOS Port Cortex-M v8 TZ"/>
-
-      <require Cclass="RTOS" Cbundle="FreeRTOS" Cgroup="Config"/>
-      <require Cclass="RTOS" Cbundle="FreeRTOS" Cgroup="Heap"/>
-    </condition>
-
-    <condition id="FreeRTOS Core TZ MPU">
-      <description>Requirements for FreeRTOS Core with TrustZone and MPU support</description>
-      <require condition="FreeRTOS Port Cortex-M v8 TZ"/>
-
-      <require Cclass="RTOS" Cbundle="FreeRTOS" Cgroup="Config"/>
-      <require Cclass="RTOS" Cbundle="FreeRTOS" Cgroup="Heap"/>
-      <require Cclass="RTOS" Cbundle="FreeRTOS" Cgroup="Event Groups"/>
-      <require Cclass="RTOS" Cbundle="FreeRTOS" Cgroup="Timers"/>
-      <require condition="FreeRTOS Message or Stream Buffer API"/>
-    </condition>
-
     <condition id="FreeRTOS Config Native">
       <description>Components required for FreeRTOS Config Native variant</description>
       <require condition="FreeRTOS Port"/>
