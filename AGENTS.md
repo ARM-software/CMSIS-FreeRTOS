@@ -56,7 +56,7 @@
 
 ### Validate before opening a pull request
 
-1. Build the [example projects](#examples) against the updated local pack. Run the built examples
+1. Build the example projects against the updated local pack. Run the built examples
    when a suitable target or simulator is available and check their expected behavior.
    Record which examples ran and why any were skipped.
 2. Generate the documentation and review it for correctness.
@@ -82,3 +82,92 @@ All three builds must complete without errors or warnings before opening the pul
   a feature as unsupported.
 - Record CI outcomes on the pull request. Link the runs and call out any failed,
   skipped, or pending checks.
+
+## Releasing the pack
+
+### Versions
+
+Placeholders:
+- {version_release} is the CMSIS-FreeRTOS pack release version and shall be
+  - the version of bundled FreeRTOS kernel (without V, without quotes)
+  - specific version if it was requested
+- {version_freertos} is the version of bundled FreeRTOS kernel (without V, without quotes)
+- {version_rtos2} is the version of Cclass="CMSIS" Cgroup="RTOS2" Csub="FreeRTOS" components
+- {version_prev_pack} is the version of the previous CMSIS-FreeRTOS pack release
+- {notes_development} are the development notes from the PDSC below "Active Development ..."
+
+Placeholders in templates shall be replaced with actual content.
+
+### Create the Git tag
+
+Create an annotated Git tag at the latest commit on `main` or at the specific commit
+requested for the release. Tag the commit with its development PDSC as it stands.
+
+Tag name shall be "v{version_release}" (without quotes).
+
+Use below template for tag message:
+
+```txt
+FreeRTOS {version_freertos}
+
+Updates and bugfixes:
+{notes_development}
+```
+
+### Draft GitHub release
+- Pin the release to created tag
+- Use "CMSIS-FreeRTOS {version_release}" for release title
+- Use below template to draft a release notes:
+
+  ```md
+  ### Release Notes
+
+  This pack is based on FreeRTOS-Kernel Version {version_freertos} licensed under the MIT license.
+
+  Changes since {version_prev_pack}:
+  {notes_development}
+
+  It contains the following CMSIS Software Components:
+  - CMSIS:RTOS2:FreeRTOS {version_rtos2}
+  - RTOS: Bundle "FreeRTOS" components:
+    - Config [FreeRTOS | CMSIS RTOS2]
+    - Core
+    - Coroutines
+    - Event Groups
+    - Stream Buffer
+    - Message Buffer
+    - Heap [Heap_[1-5]]
+    - Timers
+    - TrustZone
+
+  Prerequisites:
+
+  - ARM CMSIS pack version 6.0.0 or higher
+
+  Supported Processors:
+
+  - Cortex-M0, M0+, M3, M4, M7, M23, M33, M35P, M52, M55, M85, Star-MC3
+  - Cortex-A9
+
+  Supported Compilers:
+
+  - ARM Compiler 6
+  - IAR
+  - GCC
+  - CLANG
+  - XC32
+  ```
+
+### Release
+
+Publishing the GitHub release triggers the [Build pack workflow](.github/workflows/pack.yml).
+During the build, `gen_pack.sh` sets the release version and date in the generated PDSC
+and populates its release notes from the annotated tag message. Confirm that the workflow
+succeeded and produced `ARM.CMSIS-FreeRTOS.{version_release}.pack` before reopening development.
+
+### After publishing a release
+
+Open PR with commit that updates the `<releases>` block in PDSC.
+Replace the release entry with the next development version. Increment the patch version
+and append `-dev` (example: 11.3.3 -> 11.3.4-dev).
+Reset the notes to just `Active Development ...` so subsequent changes can be listed below it.
